@@ -11,13 +11,17 @@ Computer-vision attendance for classrooms. Upload photos, detect faces, generate
 The whole project is served via the root compose file.
 ```bash
 cp .env.docker .env
+# set a unique SECRET_KEY in .env (required; the backend refuses to start without one)
+python -c "import secrets; print(secrets.token_urlsafe(50))"
 docker compose up -d --build
 ```
 - UI: `http://localhost:53000`
 - API: `http://localhost:58000/api`
 - Swagger: `http://localhost:58000/swagger/`
 
-Tip: set `DJANGO_SUPERUSER_USERNAME`, `DJANGO_SUPERUSER_PASSWORD`, `DJANGO_SUPERUSER_EMAIL` in `.env` to auto-create an admin user.
+Tip: set `DJANGO_SUPERUSER_USERNAME`, `DJANGO_SUPERUSER_PASSWORD`, `DJANGO_SUPERUSER_EMAIL` in `.env` to auto-create an admin user (choose a strong password; creation is skipped while it is empty).
+
+> **Security:** `SECRET_KEY` also signs every API token (JWT). Never reuse a key from this repository or share one between deployments. If you deployed with the placeholder that `.env.docker` used to contain, generate a new key: the backend now refuses to start with it.
 
 ## Environment (.env.docker)
 - `SECRET_KEY`, `DEBUG`, `ALLOWED_HOSTS`
